@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A premium responsive calculator with scientific mode, history, memory, and keyboard support.">
+  <title>Glass Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell" aria-label="Calculator application">
+    <section class="calculator-card" aria-labelledby="app-title">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Premium Calculator</p>
+          <h1 id="app-title">GlassCalc</h1>
+        </div>
+        <div class="topbar-actions" aria-label="Calculator controls">
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to light theme" title="Theme">☾</button>
+          <button class="icon-button" id="historyToggle" type="button" aria-expanded="false" aria-controls="historyPanel" aria-label="Open calculation history" title="History">◷</button>
+          <button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false">Scientific</button>
+        </div>
+      </header>
+
+      <section class="display" aria-live="polite" aria-atomic="true">
+        <div class="expression" id="expressionDisplay">0</div>
+        <div class="result-row">
+          <output class="result" id="resultDisplay" for="calculatorKeys">0</output>
+          <button class="copy-button" id="copyResult" type="button" aria-label="Copy current result">Copy</button>
+        </div>
+        <p class="status" id="statusMessage" role="status"></p>
+      </section>
+
+      <section class="memory-row" aria-label="Memory functions">
+        <button type="button" data-action="memory-clear" aria-label="Clear memory">MC</button>
+        <button type="button" data-action="memory-recall" aria-label="Recall memory">MR</button>
+        <button type="button" data-action="memory-add" aria-label="Add result to memory">M+</button>
+        <button type="button" data-action="memory-subtract" aria-label="Subtract result from memory">M-</button>
+        <button type="button" data-action="memory-store" aria-label="Store result in memory">MS</button>
+      </section>
+
+      <section class="keys" id="calculatorKeys" aria-label="Calculator keys">
+        <div class="scientific-pad" id="scientificPad" aria-label="Scientific keys">
+          <button type="button" data-token="sin(" aria-label="Sine">sin</button>
+          <button type="button" data-token="cos(" aria-label="Cosine">cos</button>
+          <button type="button" data-token="tan(" aria-label="Tangent">tan</button>
+          <button type="button" data-token="log(" aria-label="Base ten logarithm">log</button>
+          <button type="button" data-token="ln(" aria-label="Natural logarithm">ln</button>
+          <button type="button" data-token="sqrt(" aria-label="Square root">√</button>
+          <button type="button" data-action="power-two" aria-label="Square">x²</button>
+          <button type="button" data-action="power-three" aria-label="Cube">x³</button>
+          <button type="button" data-token="^" aria-label="Exponent">xʸ</button>
+          <button type="button" data-action="factorial" aria-label="Factorial">x!</button>
+          <button type="button" data-token="(" aria-label="Open parenthesis">(</button>
+          <button type="button" data-token=")" aria-label="Close parenthesis">)</button>
+          <button type="button" data-token="π" aria-label="Pi">π</button>
+          <button type="button" data-token="e" aria-label="Euler number">e</button>
+          <button type="button" data-action="random" aria-label="Random number">Rand</button>
+        </div>
+
+        <div class="standard-pad" aria-label="Standard keys">
+          <button class="function" type="button" data-action="clear" aria-label="Clear all">AC</button>
+          <button class="function" type="button" data-action="delete" aria-label="Delete last character">⌫</button>
+          <button class="function" type="button" data-action="percent" aria-label="Percentage">%</button>
+          <button class="operator" type="button" data-token="÷" aria-label="Divide">÷</button>
+
+          <button type="button" data-token="7" aria-label="Seven">7</button>
+          <button type="button" data-token="8" aria-label="Eight">8</button>
+          <button type="button" data-token="9" aria-label="Nine">9</button>
+          <button class="operator" type="button" data-token="×" aria-label="Multiply">×</button>
+
+          <button type="button" data-token="4" aria-label="Four">4</button>
+          <button type="button" data-token="5" aria-label="Five">5</button>
+          <button type="button" data-token="6" aria-label="Six">6</button>
+          <button class="operator" type="button" data-token="−" aria-label="Subtract">−</button>
+
+          <button type="button" data-token="1" aria-label="One">1</button>
+          <button type="button" data-token="2" aria-label="Two">2</button>
+          <button type="button" data-token="3" aria-label="Three">3</button>
+          <button class="operator" type="button" data-token="+" aria-label="Add">+</button>
+
+          <button class="function" type="button" data-action="plus-minus" aria-label="Toggle positive or negative">±</button>
+          <button type="button" data-token="0" aria-label="Zero">0</button>
+          <button type="button" data-token="." aria-label="Decimal point">.</button>
+          <button class="equals" type="button" data-action="equals" aria-label="Equals">=</button>
+        </div>
+      </section>
+    </section>
+
+    <aside class="history-panel" id="historyPanel" aria-labelledby="historyTitle">
+      <div class="history-header">
+        <h2 id="historyTitle">History</h2>
+        <button class="text-button" id="clearHistory" type="button">Clear</button>
+      </div>
+      <ol class="history-list" id="historyList"></ol>
+      <p class="empty-history" id="emptyHistory">No calculations yet.</p>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
